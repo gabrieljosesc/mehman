@@ -1,6 +1,12 @@
 CONSUMER ALERT SITE
 
-Files to upload (all of them, to the root of the domain)
+Hosting
+  GitHub:  https://github.com/gabrieljosesc/mehman  (branch main)
+  Vercel:  deploys automatically on every push to main.
+  Primary domain:  https://www.mehmanshamiyev.com
+  Redirects to it: mehmanshamiyev.com, mehmanshamiyev.ca, www.mehmanshamiyev.ca
+
+Files
   index.html                 The alert page (home page)
   vetting-contractors.html   Guide: checking a contractor before hiring
   protecting-your-home.html  Guide: securing valuables during a visit
@@ -10,16 +16,13 @@ Files to upload (all of them, to the root of the domain)
   sitemap.xml                List of pages for Google
   robots.txt                 Tells search engines they may index the site
 
-Do not upload: README.txt, the .claude folder.
+Changing the primary domain
+  The canonical links, social tags, sitemap, and robots file all use
+  https://www.mehmanshamiyev.com. If the primary domain ever changes,
+  run this from the project folder in PowerShell with the new domain,
+  then commit and push:
 
-BEFORE UPLOADING: set the real domain
-  The files contain the real domain https://www.mehmanshamiyev.com in all
-  places (canonical links, social tags, sitemap, robots). Replace it with
-  the real domain, including https://, with no trailing slash.
-
-  Run this from the project folder in PowerShell, with the real domain:
-
-    Get-ChildItem *.html,sitemap.xml,robots.txt | ForEach-Object { (Get-Content $_ -Raw) -replace 'https://www.mehmanshamiyev.com', 'https://example.com' | Set-Content $_ -Encoding utf8 -NoNewline }
+    Get-ChildItem *.html,sitemap.xml,robots.txt | ForEach-Object { (Get-Content $_ -Raw) -replace 'https://www.mehmanshamiyev.com', 'https://NEW-DOMAIN' | Set-Content $_ -Encoding utf8 -NoNewline }
 
 Previewing locally
   Double-click index.html, or run from the project folder:
