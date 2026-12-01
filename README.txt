@@ -13,13 +13,13 @@ Files to upload (all of them, to the root of the domain)
 Do not upload: README.txt, the .claude folder.
 
 BEFORE UPLOADING: set the real domain
-  The files contain the placeholder  https://YOUR-DOMAIN.com  in several
+  The files contain the real domain https://www.mehmanshamiyev.com in all
   places (canonical links, social tags, sitemap, robots). Replace it with
   the real domain, including https://, with no trailing slash.
 
   Run this from the project folder in PowerShell, with the real domain:
 
-    Get-ChildItem *.html,sitemap.xml,robots.txt | ForEach-Object { (Get-Content $_ -Raw) -replace 'https://YOUR-DOMAIN\.com', 'https://example.com' | Set-Content $_ -Encoding utf8 -NoNewline }
+    Get-ChildItem *.html,sitemap.xml,robots.txt | ForEach-Object { (Get-Content $_ -Raw) -replace 'https://www.mehmanshamiyev.com', 'https://example.com' | Set-Content $_ -Encoding utf8 -NoNewline }
 
 Previewing locally
   Double-click index.html, or run from the project folder:
